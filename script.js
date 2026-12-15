@@ -48,6 +48,39 @@ function capitalize(string){
   return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
 }
 
+function outputChoice(playerChoice, computerChoice){
+  console.log("My Choice: " + playerChoice + ".");
+  console.log("Computer Choice: " + computerChoice + ".");
+}
+
+function outputRound(round){
+  console.log("Round " + round);
+}
+
+function generateMessage(result, playerChoice, computerChoice){
+  if (result === 1){
+    console.log("You win! " + capitalize(playerChoice) + " beats " + capitalize(computerChoice));
+  } else if (result === 2){
+    console.log("You lose! " + capitalize(computerChoice) + " beats " + capitalize(playerChoice));
+  } else if (result === 0){
+    console.log("It's a tie!")
+  }
+}
+
+function generateGameConclusion(playerScore, computerScore){
+  if(playerScore > computerScore){
+    console.log("Congratulations you win!");
+  }else if(computerScore > playerScore){
+    console.log("You lost! Better luck next time!!");
+  } else{
+    console.log("It ended with a tie~!");
+  }
+}
+
+function outpuTotalScore(playerScore, computerScore){
+  console.log("Total Score");
+  console.log("My Score: " + playerScore + ". " + "Computer Score: " + computerScore + ".");
+}
 
 function playGame(){
   let playerScore = 0;
@@ -83,41 +116,30 @@ function playGame(){
     }
   }
 
-  function outputChoice(playerChoice, computerChoice){
-    console.log("My Choice: " + playerChoice + ".");
-    console.log("Computer Choice: " + computerChoice + ".");
+  function updateScore(result){
+    if (result === 1){
+      playerScore++;
+    } else if (result === 2){
+      computerScore++;
+    }
   }
 
   const rounds = 5;
 
   for(let i = 0; i < rounds; i++){
-  console.log("Round " + (i+1) );
+  outputRound(i+1);
   let playerChoice = getPlayerChoice();
   let computerChoice = getComputerChoice();
 
   const result = playRound(playerChoice, computerChoice);
   outputChoice(playerChoice, computerChoice);
-    if (result === 1){
-    console.log("You win! " + capitalize(playerChoice) + " beats " + capitalize(computerChoice));
-    playerScore++;
-  } else if (result === 2){
-    console.log("You lose! " + capitalize(computerChoice) + " beats " + capitalize(playerChoice));
-    computerScore++; 
-  } else if (result === 0){
-    console.log("It's a tie!")
-  }
+  generateMessage(result, playerChoice, computerChoice);
+  updateScore(result);
   }
 
-  if(playerScore > computerScore){
-    console.log("Congratulations you win!");
-  }else if(computerScore > playerScore){
-    console.log("You lost! Better luck next time!!");
-  } else{
-    console.log("It ended with a tie~!");
-  }
+   generateGameConclusion(playerScore, computerScore);
+   outpuTotalScore(playerScore, computerScore);
 
-  console.log("Total Score");
-  console.log("My Score: " + playerScore + ". " + "Computer Score: " + computerScore + ".");
 }
 
 playGame();
