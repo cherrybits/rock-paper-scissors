@@ -82,11 +82,12 @@ function playGame(){
   let playerScore = 0;
   let computerScore = 0;
 
+  for(let i = 0; i< 5; i++){
+  console.log("Round " + (i+1) );
   let playerChoice = getPlayerChoice();
   let computerChoice = getComputerChoice();
 
   const result = playRound(playerChoice, computerChoice);
-
   console.log("My Choice: " + playerChoice + ".");
   console.log("Computer Choice: " + computerChoice + ".");
     if (result === 1){
@@ -98,6 +99,17 @@ function playGame(){
   } else if (result === 0){
     console.log("It's a tie!")
   }
+  }
+
+  if(playerScore > computerScore){
+    console.log("Congratulations you win!");
+  }else if(computerScore > playerScore){
+    console.log("You lost! Better luck next time!!");
+  } else{
+    console.log("It ended with a tie~!");
+  }
+
+  console.log("Total Score");
   console.log("My Score: " + playerScore + ". " + "Computer Score: " + computerScore + ".");
 }
 
