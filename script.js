@@ -18,7 +18,6 @@
 6. Game Over + display end score
 */
 
-
 function getComputerChoice(){
   let choice = Math.floor(Math.random() * 3);
 
@@ -35,4 +34,10 @@ function getComputerChoice(){
     default:
       return "rock"; 
   }
+}
+
+function getHumanChoice(){
+  let choice = prompt("Rock, Paper, Scissors?", "rock");
+
+  return choice.toLowerCase();
 }
