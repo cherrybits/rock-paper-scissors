@@ -48,48 +48,55 @@ function capitalize(string){
   return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
 }
 
-function playRound(playerChoice, computerChoice){
-  /* result : 0 = tie, 1 = win, 2 = lose*/
-  if (playerChoice === "rock"){
-    if (computerChoice === "scissors"){
-      return 1;
-    } else if (computerChoice === "paper"){
-      return 2;
-    } else{
-      return 0;
-    }
-  } else if(playerChoice === "paper"){
-    if (computerChoice === "rock"){
-      return 1;
-    } else if(computerChoice === "scissors"){
-      return 2;
-    } else{
-      return 0;
-    }
-
-  } else if(playerChoice ==="scissors"){
-    if (computerChoice ==="paper"){
-      return 1;
-    } else if(computerChoice ==="rock"){
-      return 2;
-    } else{
-      return 0;
-    }
-  }
-}
 
 function playGame(){
   let playerScore = 0;
   let computerScore = 0;
 
-  for(let i = 0; i< 5; i++){
+  function playRound(playerChoice, computerChoice){
+    /* result : 0 = tie, 1 = win, 2 = lose*/
+    if (playerChoice === "rock"){
+      if (computerChoice === "scissors"){
+        return 1;
+      } else if (computerChoice === "paper"){
+        return 2;
+      } else{
+        return 0;
+     }
+    } else if(playerChoice === "paper"){
+      if (computerChoice === "rock"){
+        return 1;
+      } else if(computerChoice === "scissors"){
+        return 2;
+      } else{
+        return 0;
+      }
+
+    } else if(playerChoice ==="scissors"){
+      if (computerChoice ==="paper"){
+        return 1;
+      } else if(computerChoice ==="rock"){
+        return 2;
+      } else{
+        return 0;
+      }
+    }
+  }
+
+  function outputChoice(playerChoice, computerChoice){
+    console.log("My Choice: " + playerChoice + ".");
+    console.log("Computer Choice: " + computerChoice + ".");
+  }
+
+  const rounds = 5;
+
+  for(let i = 0; i < rounds; i++){
   console.log("Round " + (i+1) );
   let playerChoice = getPlayerChoice();
   let computerChoice = getComputerChoice();
 
   const result = playRound(playerChoice, computerChoice);
-  console.log("My Choice: " + playerChoice + ".");
-  console.log("Computer Choice: " + computerChoice + ".");
+  outputChoice(playerChoice, computerChoice);
     if (result === 1){
     console.log("You win! " + capitalize(playerChoice) + " beats " + capitalize(computerChoice));
     playerScore++;
