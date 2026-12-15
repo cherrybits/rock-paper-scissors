@@ -17,6 +17,8 @@
 5. LOOP and CALL playround (number 4) 5 times
 6. Game Over + display end score
 */
+let playerScore = 0;
+let computerScore = 0;
 
 function getComputerChoice(){
   let choice = Math.floor(Math.random() * 3);
@@ -36,13 +38,35 @@ function getComputerChoice(){
   }
 }
 
-function getHumanChoice(){
+function getPlayerChoice(){
   let choice = prompt("Rock, Paper, Scissors?", "rock");
 
   return choice.toLowerCase();
 }
 
+function Capitalize(string){
+  if (!string) return "";
+  return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
+}
 
-const humanScore = 0;
-const computerScore = 0;
+function playRound(playerChoice, computerChoice){
+  if (playerChoice === "rock"){
+    if (computerChoice === "scissors"){
+      console.log("You win!" + playerChoice + " beats" + computerChoice);
+      playerScore++;
+    }
+    else if (computerChoice === "rock"){
+      console.log("It's a tie!")
+    }
+    else {
+      console.log("You lose!" + computerChoice + " beats" + playerChoice);
+      computerScore++;  
+    }
+  }
+  else if(playerChoice === "paper"){
+
+  }
+}
+
+
 
