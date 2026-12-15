@@ -61,7 +61,7 @@ function playRound(playerChoice, computerChoice){
   } else if(playerChoice === "paper"){
     if (computerChoice === "rock"){
       return 1;
-    } else if(computerChoice ==="scissors"){
+    } else if(computerChoice === "scissors"){
       return 2;
     } else{
       return 0;
@@ -76,23 +76,32 @@ function playRound(playerChoice, computerChoice){
       return 0;
     }
   }
-
-  /*
-  if (result === 1){
-    console.log("You win! " + capitalize(playerChoice) + " beats " + capitalize(computerChoice));
-    playerScore++;
-  } else if (result === 2){
-    console.log("You lose! " + capitalize(computerChoice) + " beats " + capitalize(playerChoice));
-    computerScore++; 
-  } else{
-    console.log("It's a tie!")
-  }*/
 }
 
 function playGame(){
   let playerScore = 0;
   let computerScore = 0;
+
+  let playerChoice = getPlayerChoice();
+  let computerChoice = getComputerChoice();
+
+  const result = playRound(playerChoice, computerChoice);
+
+  console.log("My Choice: " + playerChoice + ".");
+  console.log("Computer Choice: " + computerChoice + ".");
+    if (result === 1){
+    console.log("You win! " + capitalize(playerChoice) + " beats " + capitalize(computerChoice));
+    playerScore++;
+  } else if (result === 2){
+    console.log("You lose! " + capitalize(computerChoice) + " beats " + capitalize(playerChoice));
+    computerScore++; 
+  } else if (result === 0){
+    console.log("It's a tie!")
+  }
+  console.log("My Score: " + playerScore + ". " + "Computer Score: " + computerScore + ".");
 }
+
+playGame();
 
 
 
