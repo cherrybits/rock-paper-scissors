@@ -44,27 +44,43 @@ function getPlayerChoice(){
   return choice.toLowerCase();
 }
 
-function Capitalize(string){
+function capitalize(string){
   if (!string) return "";
   return string.charAt(0).toUpperCase() + string.slice(1).toLowerCase();
 }
 
 function playRound(playerChoice, computerChoice){
+  let result = 0;
+  /* result : 0 = tie, 1 = win, 2 = lose*/
   if (playerChoice === "rock"){
     if (computerChoice === "scissors"){
-      console.log("You win!" + playerChoice + " beats" + computerChoice);
-      playerScore++;
+      result = 1;
+    } else if (computerChoice === "paper"){
+      result = 2;
     }
-    else if (computerChoice === "rock"){
-      console.log("It's a tie!")
+  } else if(playerChoice === "paper"){
+    if (computerChoice === "rock"){
+      result = 1;
+    } else if(computerChoice ==="scissors"){
+      result = 2;
     }
-    else {
-      console.log("You lose!" + computerChoice + " beats" + playerChoice);
-      computerScore++;  
+
+  } else if(playerChoice ==="scissors"){
+    if (computerChoice ==="paper"){
+      result = 1 ;
+    } else if(computerChoice ==="rock"){
+      result = 2;
     }
   }
-  else if(playerChoice === "paper"){
 
+  if (result === 1){
+    console.log("You win! " + capitalize(playerChoice) + " beats " + capitalize(computerChoice));
+    playerScore++;
+  } else if (result === 2){
+    console.log("You lose! " + capitalize(computerChoice) + " beats " + capitalize(playerChoice));
+    computerScore++; 
+  } else{
+    console.log("It's a tie!")
   }
 }
 
