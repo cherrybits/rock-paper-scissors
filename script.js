@@ -41,3 +41,8 @@ function getHumanChoice(){
 
   return choice.toLowerCase();
 }
+
+
+const humanScore = 0;
+const computerScore = 0;
+
